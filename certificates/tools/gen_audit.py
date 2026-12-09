@@ -14,8 +14,11 @@ for f in files:
     if f.startswith(('.lake/', 'lake-packages/')) or os.path.basename(f) in ('lakefile.lean',):
         continue
     rel = f[:-5]
-    if any(os.path.exists(os.path.join(r, rel + '.olean')) for r in roots):
-        mods.append(rel.replace('/', '.'))
+    # a library with a srcDir (e.g. lean/) builds module `X` from `<srcDir>/X.lean`
+    for cand in (rel, rel.split('/', 1)[1] if '/' in rel else None):
+        if cand and any(os.path.exists(os.path.join(r, cand + '.olean')) for r in roots):
+            mods.append(cand.replace('/', '.'))
+            break
 mods.sort()
 open(modlist, 'w').write('\n'.join(mods) + '\n')
 for m in mods:
