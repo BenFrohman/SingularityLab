@@ -15,7 +15,7 @@ for f in files:
         continue
     rel = f[:-5]
     # a library with a srcDir (e.g. lean/) builds module `X` from `<srcDir>/X.lean`
-    for cand in (rel, rel.split('/', 1)[1] if '/' in rel else None):
+    for cand in (rel.split('/', 1)[1] if '/' in rel else None, rel):
         if cand and any(os.path.exists(os.path.join(r, cand + '.olean')) for r in roots):
             mods.append(cand.replace('/', '.'))
             break
