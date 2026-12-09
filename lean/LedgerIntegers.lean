@@ -84,12 +84,12 @@ theorem aut_ne_muWT : autW ≠ muWT := by decide +kernel
 /-! ### Stairway lengths (same as MilnorCount.lean) -/
 
 def monomialsW : List (Nat × Nat) :=
-  (List.range 4).bind (fun i => (List.range 6).map (fun j => (i, j)))
+  (List.range 4).flatMap (fun i => (List.range 6).map (fun j => (i, j)))
   ++ [(4, 0)]
 
 def monomialsWT : List (Nat × Nat) :=
   (List.range 11).map (fun j => (0, j))
-  ++ (List.range 3).bind (fun k =>
+  ++ (List.range 3).flatMap (fun k =>
         let i := k + 1
         (List.range 5).map (fun j => (i, j)))
 

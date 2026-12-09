@@ -20,7 +20,7 @@ namespace SingularityLab
 /-- Stairway for W: LTs u^5, u^4 v, v^6.
     Monomials u^i v^j with (i ≤ 3 ∧ j ≤ 5) or (i = 4 ∧ j = 0). -/
 def monomialsW : List (Nat × Nat) :=
-  (List.range 4).bind (fun i => (List.range 6).map (fun j => (i, j)))
+  (List.range 4).flatMap (fun i => (List.range 6).map (fun j => (i, j)))
   ++ [(4, 0)]
 
 theorem mu_W : monomialsW.length = 25 := by decide +kernel
@@ -29,7 +29,7 @@ theorem mu_W : monomialsW.length = 25 := by decide +kernel
     v^j for j < 11, and u^i v^j for i ∈ {1,2,3}, j < 5. -/
 def monomialsWT : List (Nat × Nat) :=
   (List.range 11).map (fun j => (0, j))
-  ++ (List.range 3).bind (fun k =>
+  ++ (List.range 3).flatMap (fun k =>
         let i := k + 1
         (List.range 5).map (fun j => (i, j)))
 
