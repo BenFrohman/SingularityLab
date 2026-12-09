@@ -30,14 +30,14 @@ def muW : Nat := 25
 def muWT : Nat := 26
 def autW : Nat := 30
 
-theorem muW_cube : muW ^ 3 = 15625 := by native_decide
-theorem autW_cube : autW ^ 3 = 27000 := by native_decide
-theorem mu_shift : muWT = muW + 1 := by native_decide
+theorem muW_cube : muW ^ 3 = 15625 := by decide +kernel
+theorem autW_cube : autW ^ 3 = 27000 := by decide +kernel
+theorem mu_shift : muWT = muW + 1 := by decide +kernel
 
 /-- Box counts from the incomplete LT walk. Not μ. -/
-theorem thirtyone_not_mu : 31 ≠ muW ∧ 31 ≠ muWT := by native_decide
-theorem thirtyfive_not_mu : 35 ≠ muW ∧ 35 ≠ muWT := by native_decide
-theorem thirty_is_aut_not_mu : autW = 30 ∧ autW ≠ muW ∧ autW ≠ muWT := by native_decide
+theorem thirtyone_not_mu : 31 ≠ muW ∧ 31 ≠ muWT := by decide +kernel
+theorem thirtyfive_not_mu : 35 ≠ muW ∧ 35 ≠ muWT := by decide +kernel
+theorem thirty_is_aut_not_mu : autW = 30 ∧ autW ≠ muW ∧ autW ≠ muWT := by decide +kernel
 
 /-- C(n,5) by the product formula. -/
 def binom5 (n : Nat) : Nat :=
@@ -58,26 +58,26 @@ def hilbert (k : Nat) : Nat :=
   let neg := hilbertTerm k 1 + hilbertTerm k 3 + hilbertTerm k 5
   pos - neg
 
-theorem hilbert_0 : hilbert 0 = 1 := by native_decide
-theorem hilbert_6 : hilbert 6 = 426 := by native_decide
-theorem hilbert_12 : hilbert 12 = 1751 := by native_decide
-theorem hilbert_18 : hilbert 18 = 426 := by native_decide
-theorem hilbert_24 : hilbert 24 = 1 := by native_decide
+theorem hilbert_0 : hilbert 0 = 1 := by decide +kernel
+theorem hilbert_6 : hilbert 6 = 426 := by decide +kernel
+theorem hilbert_12 : hilbert 12 = 1751 := by decide +kernel
+theorem hilbert_18 : hilbert 18 = 426 := by decide +kernel
+theorem hilbert_24 : hilbert 24 = 1 := by decide +kernel
 
 theorem jac_J_dim :
     hilbert 0 + hilbert 6 + hilbert 12 + hilbert 18 + hilbert 24 = 2605 := by
-  native_decide
+  decide +kernel
 
-theorem h22_full : hilbert 12 + 1 = 1752 := by native_decide
+theorem h22_full : hilbert 12 + 1 = 1752 := by decide +kernel
 theorem b4_full :
     hilbert 0 + hilbert 6 + hilbert 12 + hilbert 18 + hilbert 24 + 1 = 2606 := by
-  native_decide
+  decide +kernel
 
 /-- The extra 1 is the Lefschetz class ω², counted outside the primitive piece. -/
 def omega2_extra : Nat := 1
-theorem omega2_closes_h22 : hilbert 12 + omega2_extra = 1752 := by native_decide
+theorem omega2_closes_h22 : hilbert 12 + omega2_extra = 1752 := by decide +kernel
 theorem omega2_closes_b4 :
     (hilbert 0 + hilbert 6 + hilbert 12 + hilbert 18 + hilbert 24) + omega2_extra
-      = 2606 := by native_decide
+      = 2606 := by decide +kernel
 
 end SingularityLab

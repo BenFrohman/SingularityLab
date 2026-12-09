@@ -1,5 +1,7 @@
 # SingularityLab
 
+[![Kernel certificate](https://github.com/BenFrohman/SingularityLab/actions/workflows/kernel-certificate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/SingularityLab/actions/workflows/kernel-certificate.yml) [![Lean header](https://github.com/BenFrohman/SingularityLab/actions/workflows/lean-header.yml/badge.svg?branch=main)](https://github.com/BenFrohman/SingularityLab/actions/workflows/lean-header.yml)
+
 <!-- ZENODO-PROVENANCE-HEADER -->
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23629492.svg)](https://doi.org/10.5281/zenodo.23629492)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
@@ -37,6 +39,17 @@ FJRW note: [docs/FJRW.md](docs/FJRW.md)
 Stepwise ranks: [docs/FJRW_CALCS.md](docs/FJRW_CALCS.md)  
 FJRW numbers (ranks only): [docs/FJRW_NUMBERS.md](docs/FJRW_NUMBERS.md)  
 Guéré vs three-block F: [docs/GUERE_AND_TS.md](docs/GUERE_AND_TS.md)
+
+
+## How to reproduce
+
+One command, from a clone (needs [elan](https://github.com/leanprover/elan); it installs `leanprover/lean4:v4.30.0-rc1` from `lean-toolchain`):
+
+```bash
+lake build
+```
+
+The lock file `lake-manifest.json` was produced by Lake in the **Lake manifest** CI workflow. The **Kernel certificate** workflow rebuilds every Lean module, scans every tracked `.lean` file and the full build log for `sorry`/`admit`/`native_decide`/`axiom` (no skip lists), runs `#print axioms` on every theorem, replays every module through Lean's external kernel checker, and uploads the official `kernel-certificate` artifact. Accepted axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Zenodo archive
 
